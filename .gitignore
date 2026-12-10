@@ -1,0 +1,5 @@
+node_modules/
+.env
+confidential.txt
+public/uploads/*
+!public/uploads/.gitkeep

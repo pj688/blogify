@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+    <title>Create New Blog - Blogify</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <%- include('./partials/nav') %>
+
+    <div class="container py-4 flex-grow-1" style="max-width: 720px;">
+        <div class="card shadow-sm border-0 rounded-3 p-4 p-md-5 bg-white">
+            <h2 class="fw-bold mb-4">Create New Article</h2>
+
+            <form action="/blog" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-semibold">Article Title <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="title" name="title" placeholder="Give your blog a clear, catchy title" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="coverImage" class="form-label fw-semibold">Cover Image <span class="text-muted fw-normal small">(Optional)</span></label>
+                    <input type="file" class="form-control" id="coverImage" name="coverImage" accept="image/*">
+                    <div class="form-text">Supported formats: JPG, PNG, WEBP. Max size: 5MB.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="body" class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
+                    <textarea name="body" class="form-control" id="body" rows="12" placeholder="Write your story, thoughts, or tutorial here..." required></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4">Publish Article</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+
+</html>
